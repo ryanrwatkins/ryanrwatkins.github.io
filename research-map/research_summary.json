@@ -1,22 +1,22 @@
 {
-  "paper_count": 519,
-  "topic_count": 12,
-  "unclustered_paper_count": 219,
-  "similarity_edge_count": 1409,
-  "topic_membership_edge_count": 300,
+  "paper_count": 540,
+  "topic_count": 14,
+  "unclustered_paper_count": 238,
+  "similarity_edge_count": 1464,
+  "topic_membership_edge_count": 302,
   "topics": [
     {
       "id": 0,
-      "label": "ai, education, learning, students, literacy",
+      "label": "ai, learning, students, education, literacy",
       "keywords": [
         "ai",
-        "education",
         "learning",
         "students",
+        "education",
         "literacy",
         "educational"
       ],
-      "paper_count": 60,
+      "paper_count": 57,
       "paper_ids": [
         "https://arxiv.org/abs/2609.24083v1",
         "https://arxiv.org/abs/2608.28501v1",
@@ -46,29 +46,26 @@
         "https://arxiv.org/abs/2509.18900v1",
         "https://arxiv.org/abs/2509.13348",
         "https://arxiv.org/abs/2509.11999v1",
-        "https://arxiv.org/abs/2508.19611v1",
         "https://arxiv.org/abs/2508.11662",
         "https://arxiv.org/abs/2508.11704",
         "https://onlinelibrary.wiley.com/doi/10.1002/aaai.70007",
         "https://arxiv.org/abs/2508.02731",
         "https://osf.io/preprints/edarxiv/6mke5_v3",
+        "https://arxiv.org/abs/2410.18845",
         "https://arxiv.org/abs/2506.05699",
         "https://osf.io/preprints/edarxiv/pzk9t_v1",
         "https://arxiv.org/abs/2505.08083v1",
         "https://osf.io/preprints/socarxiv/yh6rs_v4",
-        "https://my-ai-university.com/",
         "https://osf.io/preprints/psyarxiv/t6uzy_v2",
-        "https://arxiv.org/abs/2503.07463v1",
         "https://ai.stanford.edu/blog/teaching/",
         "https://osf.io/preprints/edarxiv/s8hqe_v1",
         "https://arxiv.org/abs/2501.07392v1",
         "https://arxiv.org/abs/2412.14732v1",
-        "https://arxiv.org/abs/2312.09548",
         "https://osf.io/preprints/socarxiv/g2dn4",
-        "https://arxiv.org/abs/2310.00658",
         "https://arxiv.org/abs/2312.12751v1",
         "https://arxiv.org/abs/2312.05235v1",
         "https://osf.io/e9q2m/",
+        "https://doi.org/10.48550/arXiv.2310.13648",
         "https://edarxiv.org/nr3gj/",
         "https://arxiv.org/abs/2309.08121",
         "https://arxiv.org/abs/2305.17910",
@@ -82,117 +79,6 @@
     },
     {
       "id": 1,
-      "label": "ai, ethics, ai ethics, ethical, work",
-      "keywords": [
-        "ai",
-        "ethics",
-        "ai ethics",
-        "ethical",
-        "work",
-        "systems"
-      ],
-      "paper_count": 46,
-      "paper_ids": [
-        "https://osf.io/preprints/psyarxiv/yj5n3_v2",
-        "https://arxiv.org/abs/2609.20658v1",
-        "https://arxiv.org/abs/2602.20946",
-        "https://link.springer.com/article/10.1186/s41239-026-00585-x",
-        "https://conference.nber.org/conf_papers/f240807.pdf",
-        "https://press.asimov.com/articles/legibility-problem",
-        "https://dl.acm.org/doi/10.1145/3773292",
-        "https://cpwalker.substack.com/p/context-engineering-why-hayeks-knowledge",
-        "https://link.springer.com/article/10.1007/s11229-025-05378-9",
-        "https://arxiv.org/abs/2512.09729v1",
-        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5347891",
-        "https://arxiv.org/abs/2509.10331v1",
-        "https://arxiv.org/abs/2505.00174",
-        "https://nber.org/papers/w34174",
-        "https://osf.io/preprints/psyarxiv/8yr92_v1",
-        "https://www.annualreviews.org/content/journals/10.1146/annurev-polisci-040723-013245",
-        "https://www.oecd.org/en/publications/introducing-the-oecd-ai-capability-indicators_be745f04-en/full-report/component-6.html#chapter-d1e1638-d9b22a99ec",
-        "https://arxiv.org/abs/2504.01029",
-        "https://arxiv.org/abs/2503.18842v1",
-        "https://arxiv.org/pdf/2503.06788",
-        "https://journals.sagepub.com/doi/abs/10.1177/00222429251314491",
-        "https://philarchive.org/rec/POSTIO-10",
-        "https://philpapers.org/archive/POSTIO-10.pdf",
-        "https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379?cid=bl-com-SDNEA2024001>",
-        "https://osf.io/preprints/socarxiv/6dfk3/",
-        "https://arxiv.org/abs/2311.01254v1",
-        "https://arxiv.org/pdf/2305.11876.pdf",
-        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4445706",
-        "https://arxiv.org/abs/2305.09573",
-        "https://psyarxiv.com/jvdpe/",
-        "https://arxiv.org/abs/2304.13688",
-        "https://arxiv.org/abs/2304.08366",
-        "https://arxiv.org/abs/2303.17555",
-        "https://arxiv.org/abs/2303.12642",
-        "https://arxiv.org/abs/2303.05500",
-        "https://arxiv.org/abs/2206.11922",
-        "https://www.sciencedirect.com/science/article/pii/S0736585322001587",
-        "https://arxiv.org/abs/2302.09319",
-        "https://arxiv.org/abs/2210.06470",
-        "https://arxiv.org/abs/2203.09911",
-        "https://osf.io/preprints/socarxiv/jqxb6/",
-        "https://arxiv.org/abs/2301.07766",
-        "https://arxiv.org/abs/2212.01834",
-        "https://journals.sagepub.com/doi/10.1177/08944393261481511",
-        "papers.ssrn.com/sol3/papers.cfm?abstract_id=7605598",
-        "osf.io/preprints/socarxiv/atuzd_v1"
-      ]
-    },
-    {
-      "id": 2,
-      "label": "science, research, social, theories, data",
-      "keywords": [
-        "science",
-        "research",
-        "social",
-        "theories",
-        "data",
-        "knowledge"
-      ],
-      "paper_count": 35,
-      "paper_ids": [
-        "https://osf.io/preprints/psyarxiv/ja2fv_v2",
-        "https://renjie-bao.github.io/uploads/Just_One_More_Clip.pdf",
-        "https://osf.io/preprints/psyarxiv/jx3y7_v1",
-        "https://www.nature.com/articles/s41562-026-02553-x",
-        "s3.amazonaws.com/fieldexperiments-papers2/papers/00838.pdf",
-        "russpoldrack.substack.com/p/scientific-workflow-management",
-        "https://asteriskmag.com/issues/10/can-we-trust-social-science-yet",
-        "https://osf.io/preprints/socarxiv/974mr_v1",
-        "https://stsprogram.org/admin/files/Jasanoff_Civic-Epistemology-.pdf",
-        "https://osf.io/preprints/psyarxiv/drvnz_v1",
-        "https://osf.io/preprints/psyarxiv/v2nat_v1",
-        "https://diagrammonkey.wordpress.com/2025/07/03/how-to-science-a-science-with-science/",
-        "https://journals.sagepub.com/doi/10.1177/00031224211004187",
-        "https://osf.io/preprints/psyarxiv/acpm3_v2",
-        "https://osf.io/preprints/osf/k78ft_v2",
-        "https://osf.io/preprints/psyarxiv/58y4k_v2",
-        "https://osf.io/preprints/osf/6c5e2_v1",
-        "https://osf.io/preprints/socarxiv/xed8a",
-        "https://www.nature.com/articles/d41586-024-04096-5",
-        "https://osf.io/preprints/osf/kje7r",
-        "https://osf.io/preprints/psyarxiv/sqbpv",
-        "https://www.sciencedirect.com/science/article/pii/S014829632400122X",
-        "https://philpapers.org/archive/KIMTPB-5.pdf",
-        "https://osf.io/preprints/psyarxiv/r92gx",
-        "https://arxiv.org/abs/2312.08090v1",
-        "https://arxiv.org/abs/2311.07490v1",
-        "https://psyarxiv.com/mdgp7/",
-        "https://psyarxiv.com/v4nb2/",
-        "https://osf.io/preprints/metaarxiv/h8xjw/",
-        "https://arxiv.org/abs/2303.15536",
-        "https://osf.io/preprints/socarxiv/qr89d/",
-        "https://www.cigionline.org/articles/chatgpt-strikes-at-the-heart-of-the-scientific-world-view/?utm_source=cigi_newsletter&utm_medium=email&utm_campaign=chatgpt-whats-at-stake",
-        "https://dl.acm.org/doi/10.1145/3736252.3742593",
-        "https://arxiv.org/abs/2101.06146",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477771/"
-      ]
-    },
-    {
-      "id": 3,
       "label": "ai, trust, participants, reliance, human",
       "keywords": [
         "ai",
@@ -200,16 +86,15 @@
         "participants",
         "reliance",
         "human",
-        "humans"
+        "humanai"
       ],
-      "paper_count": 34,
+      "paper_count": 36,
       "paper_ids": [
         "https://arxiv.org/abs/2608.21220v1",
         "https://arxiv.org/abs/2607.02467v1",
         "https://osf.io/preprints/psyarxiv/38a6j_v3",
         "https://osf.io/preprints/osf/ghw2v_v3",
         "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162",
-        "https://arxiv.org/abs/2512.02848v1",
         "https://arxiv.org/abs/2508.09297",
         "https://osf.io/preprints/psyarxiv/mhjn6_v3",
         "https://arxiv.org/abs/2503.07279v1",
@@ -225,6 +110,7 @@
         "https://arxiv.org/abs/2401.12773v1",
         "https://arxiv.org/abs/2401.07058",
         "https://arxiv.org/abs/2310.02108v1",
+        "https://www.nature.com/articles/s42256-023-00720-7",
         "https://psyarxiv.com/mjx2v/",
         "https://arxiv.org/abs/2309.16606v1",
         "https://arxiv.org/abs/2309.02524",
@@ -237,101 +123,219 @@
         "https://osf.io/z9647/",
         "https://arxiv.org/abs/2302.02187",
         "https://arxiv.org/abs/2301.11333",
-        "https://arxiv.org/abs/2301.05969"
+        "https://arxiv.org/abs/2301.05969",
+        "arxiv.org/pdf/2611.05870",
+        "https://arxiv.org/pdf/2611.36154v1"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "ai, ethics, ai ethics, ethical, governance",
+      "keywords": [
+        "ai",
+        "ethics",
+        "ai ethics",
+        "ethical",
+        "governance",
+        "systems"
+      ],
+      "paper_count": 29,
+      "paper_ids": [
+        "https://arxiv.org/abs/2602.20946",
+        "https://press.asimov.com/articles/legibility-problem",
+        "https://cpwalker.substack.com/p/context-engineering-why-hayeks-knowledge",
+        "https://link.springer.com/article/10.1007/s11229-025-05378-9",
+        "https://arxiv.org/abs/2512.09729v1",
+        "https://arxiv.org/abs/2505.00174",
+        "https://www.annualreviews.org/content/journals/10.1146/annurev-polisci-040723-013245",
+        "https://arxiv.org/abs/2504.01029",
+        "https://arxiv.org/abs/2503.18842v1",
+        "https://arxiv.org/pdf/2503.06788",
+        "https://philarchive.org/rec/POSTIO-10",
+        "https://philpapers.org/archive/POSTIO-10.pdf",
+        "https://osf.io/preprints/socarxiv/6dfk3/",
+        "https://arxiv.org/abs/2311.01254v1",
+        "https://arxiv.org/pdf/2305.11876.pdf",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4445706",
+        "https://arxiv.org/abs/2305.09573",
+        "https://arxiv.org/abs/2304.13688",
+        "https://arxiv.org/abs/2303.17555",
+        "https://arxiv.org/abs/2303.12642",
+        "https://arxiv.org/abs/2303.05500",
+        "https://arxiv.org/abs/2206.11922",
+        "https://arxiv.org/abs/2203.09911",
+        "https://arxiv.org/abs/2301.07766",
+        "https://arxiv.org/abs/2212.01834",
+        "osf.io/preprints/socarxiv/atuzd_v1",
+        "https://arxiv.org/pdf/2611.31927v1",
+        "arxiv.org/abs/2612.01839",
+        "https://arxiv.org/abs/2612.28843"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "research, scientific, ai, data, tools",
+      "keywords": [
+        "research",
+        "scientific",
+        "ai",
+        "data",
+        "tools",
+        "scientists"
+      ],
+      "paper_count": 26,
+      "paper_ids": [
+        "https://arxiv.org/abs/2609.35706v1",
+        "https://www.nature.com/articles/s41586-025-09922-y",
+        "https://ai.google/static/documents/AI-in-Science.pdf",
+        "https://nature.com/articles/s41586-026-11044-y",
+        "https://arxiv.org/pdf/2604.24658",
+        "https://arxiv.org/abs/2606.05118v1",
+        "https://arxiv.org/abs/2603.12226v1",
+        "https://osf.io/preprints/socarxiv/3s5eq_v1",
+        "https://aiscientist.tools",
+        "https://www.nber.org/papers/w34202",
+        "https://arxiv.org/abs/2509.08713v1",
+        "https://www.pnas.org/doi/full/10.1073/pnas.2401227121",
+        "https://arxiv.org/abs/2501.18493v1",
+        "https://osf.io/preprints/osf/uy4c7",
+        "https://arxiv.org/abs/2410.07362",
+        "https://arxiv.org/abs/2411.07038v1",
+        "https://arxiv.org/abs/2405.08597v1",
+        "https://arxiv.org/abs/2404.16630v1",
+        "https://osf.io/preprints/socarxiv/rwtzs/",
+        "https://arxiv.org/pdf/2609.30588",
+        "osf.io/preprints/metaarxiv/7vsbw_v1",
+        "arxiv.org/abs/2610.34573",
+        "taylorfrancis.com/books/oa-edit/10.4324/9781003799139/algorithms-evidence-kerry-bruce-valentine-gandhi-steffen-bohni-nielsen",
+        "arxiv.org/pdf/2611.23330",
+        "https://arxiv.org/pdf/2612.05848v1",
+        "https://osf.io/preprints/socarxiv/3eazu_v2"
       ]
     },
     {
       "id": 4,
-      "label": "llms, models, language, language models, llm",
+      "label": "llms, models, language, llm, large",
       "keywords": [
         "llms",
         "models",
         "language",
-        "language models",
         "llm",
-        "large"
+        "large",
+        "large language"
       ],
-      "paper_count": 32,
+      "paper_count": 26,
       "paper_ids": [
-        "https://arxiv.org/abs/2410.00812",
         "https://www.nature.com/articles/s41591-026-04431-5",
+        "https://osf.io/preprints/psyarxiv/znqkm_v1",
         "https://lastexam.ai",
-        "https://osf.io/preprints/socarxiv/39ajg_v3",
         "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
         "https://llm-liar.github.io/",
-        "https://arxiv.org/abs/2508.05625v1",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4974382",
         "https://arxiv.org/abs/2507.02618",
-        "https://arxiv.org/abs/2505.19184",
         "https://dl.acm.org/doi/pdf/10.1145/3708359.3712091",
         "https://arxiv.org/abs/2505.17968",
-        "https://arxiv.org/abs/2504.06460v1",
-        "https://arxiv.org/abs/2503.24370v1",
         "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
         "https://arxiv.org/abs/2503.20623v1",
         "https://arxiv.org/abs/2503.03750",
         "https://arxiv.org/abs/2502.14815v1",
         "https://arxiv.org/abs/2501.08579",
         "https://arxiv.org/abs/2412.10270v1",
-        "https://github.com/MadryLab/context-cite>",
-        "https://arxiv.org/abs/2404.09329",
         "https://arxiv.org/abs/2401.07115",
-        "https://arxiv.org/abs/2305.09620",
-        "https://arxiv.org/abs/2311.16466",
         "https://arxiv.org/abs/2306.01941",
-        "https://arxiv.org/abs/2307.03941",
         "https://arxiv.org/pdf/2308.08614.pdf",
+        "https://arxiv.org/abs/2307.08177",
         "https://arxiv.org/abs/2305.17493v2",
         "https://arxiv.org/abs/2306.01779",
         "https://arxiv.org/pdf/2305.14325.pdf",
         "https://arxiv.org/abs/2305.00050",
-        "https://cims.nyu.edu/~sbowman/eightthings.pdf"
+        "https://cims.nyu.edu/~sbowman/eightthings.pdf",
+        "restud.com/conversations-at-scale-robust-ai-led-interviews/",
+        "arxiv.org/abs/2611.25492"
       ]
     },
     {
       "id": 5,
-      "label": "qualitative, models, participants, llms, language",
+      "label": "human, participants, models, dalle, agents",
       "keywords": [
-        "qualitative",
-        "models",
+        "human",
         "participants",
-        "llms",
-        "language",
+        "models",
+        "dalle",
+        "agents",
         "language models"
       ],
-      "paper_count": 18,
+      "paper_count": 21,
       "paper_ids": [
-        "https://osf.io/preprints/psyarxiv/znqkm_v1",
-        "https://osf.io/preprints/socarxiv/3s5eq_v1",
+        "https://aeon.co/essays/what-we-cant-measure-about-ai-yet",
+        "https://arxiv.org/abs/2602.12207v1",
         "https://arxiv.org/abs/2602.05819v1",
+        "https://marginalrevolution.com/marginalrevolution/2026/01/the-bots-are-awakening.html",
         "https://arxiv.org/abs/2510.26490v1",
         "https://osf.io/preprints/psyarxiv/vs2mk_v3",
         "https://arxiv.org/abs/2407.14333v2",
         "https://arxiv.org/abs/2508.08242v1",
         "https://www.microsoft.com/en-us/research/publication/cognitive-loop-via-in-situ-optimization-self-adaptive-reasoning-for-science/",
-        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4974382",
+        "https://arxiv.org/abs/2507.18572",
+        "https://osf.io/preprints/osf/5v8sk_v3",
         "https://arxiv.org/abs/2506.06166",
         "https://osf.io/preprints/osf/stakv_v6",
-        "https://arxiv.org/abs/2410.07362",
+        "https://arxiv.org/abs/2411.12142",
         "https://arxiv.org/abs/2411.10109",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4609825",
         "https://www.nature.com/articles/s41598-024-51969-w",
         "https://psyarxiv.com/6py2m/",
-        "https://arxiv.org/abs/2307.08177",
         "https://arxiv.org/abs/2307.10811",
-        "restud.com/conversations-at-scale-robust-ai-led-interviews/"
+        "arxiv.org/pdf/2611.23174v1",
+        "https://arxiv.org/abs/2612.28497v1"
       ]
     },
     {
       "id": 6,
-      "label": "students, feedback, student, learning, ai",
+      "label": "ai, workers, use, work, literacy",
+      "keywords": [
+        "ai",
+        "workers",
+        "use",
+        "work",
+        "literacy",
+        "exposure"
+      ],
+      "paper_count": 19,
+      "paper_ids": [
+        "https://osf.io/preprints/psyarxiv/yj5n3_v2",
+        "https://conference.nber.org/conf_papers/f240807.pdf",
+        "https://dl.acm.org/doi/10.1145/3773292",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5347891",
+        "https://arxiv.org/abs/2509.10331v1",
+        "https://nber.org/papers/w34174",
+        "https://osf.io/preprints/psyarxiv/8yr92_v1",
+        "https://www.oecd.org/en/publications/introducing-the-oecd-ai-capability-indicators_be745f04-en/full-report/component-6.html#chapter-d1e1638-d9b22a99ec",
+        "https://journals.sagepub.com/doi/abs/10.1177/00222429251314491",
+        "https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379?cid=bl-com-SDNEA2024001>",
+        "https://psyarxiv.com/jvdpe/",
+        "https://arxiv.org/abs/2304.08366",
+        "https://www.sciencedirect.com/science/article/pii/S0736585322001587",
+        "https://arxiv.org/abs/2302.09319",
+        "https://osf.io/preprints/socarxiv/jqxb6/",
+        "https://journals.sagepub.com/doi/10.1177/08944393261481511",
+        "osf.io/preprints/psyarxiv/edyfr_v1",
+        "papers.ssrn.com/sol3/papers.cfm?abstract_id=7605598",
+        "arxiv.org/abs/2612.22768v1"
+      ]
+    },
+    {
+      "id": 7,
+      "label": "students, feedback, learning, student, ai",
       "keywords": [
         "students",
         "feedback",
-        "student",
         "learning",
+        "student",
         "ai",
-        "responses"
+        "gpt"
       ],
-      "paper_count": 16,
+      "paper_count": 17,
       "paper_ids": [
         "https://arxiv.org/abs/2609.20484v1",
         "https://arxiv.org/abs/2607.20047v1",
@@ -344,6 +348,7 @@
         "https://arxiv.org/abs/2504.00408",
         "https://arxiv.org/abs/2412.09315v1",
         "https://www.tandfonline.com/doi/full/10.1080/03075079.2024.2326956#d1e231",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4895486",
         "https://arxiv.org/pdf/2401.02262v1.pdf",
         "https://arxiv.org/abs/2311.06180v1",
         "https://edarxiv.org/r23bu/",
@@ -352,28 +357,59 @@
       ]
     },
     {
-      "id": 7,
-      "label": "ai, design, expertise, generative, humanai",
+      "id": 8,
+      "label": "theories, science, book, evidence, public",
+      "keywords": [
+        "theories",
+        "science",
+        "book",
+        "evidence",
+        "public",
+        "trust"
+      ],
+      "paper_count": 16,
+      "paper_ids": [
+        "s3.amazonaws.com/fieldexperiments-papers2/papers/00838.pdf",
+        "https://asteriskmag.com/issues/10/can-we-trust-social-science-yet",
+        "https://stsprogram.org/admin/files/Jasanoff_Civic-Epistemology-.pdf",
+        "https://journals.sagepub.com/doi/10.1177/00031224211004187",
+        "https://osf.io/preprints/osf/k78ft_v2",
+        "https://osf.io/preprints/psyarxiv/58y4k_v2",
+        "https://osf.io/preprints/osf/6c5e2_v1",
+        "https://osf.io/preprints/socarxiv/xed8a",
+        "https://www.sciencedirect.com/science/article/pii/S014829632400122X",
+        "https://arxiv.org/abs/2312.08090v1",
+        "https://psyarxiv.com/mdgp7/",
+        "https://psyarxiv.com/v4nb2/",
+        "https://osf.io/preprints/metaarxiv/h8xjw/",
+        "https://arxiv.org/abs/2101.06146",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477771/",
+        "pem725.github.io/GradStats-Book/"
+      ]
+    },
+    {
+      "id": 9,
+      "label": "ai, design, generative, usage, human",
       "keywords": [
         "ai",
         "design",
-        "expertise",
         "generative",
-        "humanai",
-        "tasks"
+        "usage",
+        "human",
+        "collaboration"
       ],
       "paper_count": 15,
       "paper_ids": [
+        "https://ai-on-the-internet.github.io",
+        "https://arxiv.org/abs/2508.21036v1",
         "https://arxiv.org/abs/2508.20918v1",
         "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study.pdf",
         "https://arxiv.org/abs/2506.12879",
         "https://arxiv.org/abs/2412.07951",
         "https://arxiv.org/abs/2504.08726v1",
         "https://arxiv.org/abs/2503.24334v1",
-        "https://osf.io/preprints/psyarxiv/k2u87_v1",
         "https://assets.anthropic.com/m/2e23255f1e84ca97/original/Economic_Tasks_AI_Paper.pdf",
         "https://osf.io/preprints/psyarxiv/hk9dw_v2",
-        "https://arxiv.org/abs/2501.12374v1",
         "https://osf.io/preprints/psyarxiv/y69px",
         "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4527336",
         "https://arxiv.org/abs/2311.03999v1",
@@ -382,17 +418,17 @@
       ]
     },
     {
-      "id": 8,
-      "label": "llms, models, educational, pedagogical, tutoring",
+      "id": 10,
+      "label": "models, educational, pedagogical, llms, tutoring",
       "keywords": [
-        "llms",
         "models",
         "educational",
         "pedagogical",
+        "llms",
         "tutoring",
-        "language models"
+        "learning"
       ],
-      "paper_count": 14,
+      "paper_count": 13,
       "paper_ids": [
         "https://arxiv.org/abs/2602.02414v1",
         "https://arxiv.org/abs/2601.04025v1",
@@ -406,38 +442,11 @@
         "https://arxiv.org/abs/2412.09416v1",
         "https://arxiv.org/pdf/2412.03856v1",
         "https://arxiv.org/abs/2409.07453v1",
-        "https://arxiv.org/pdf/2402.05000v1.pdf",
-        "https://arxiv.org/abs/2306.05715"
+        "https://arxiv.org/pdf/2402.05000v1.pdf"
       ]
     },
     {
-      "id": 9,
-      "label": "research, data, scientific, ai, paper",
-      "keywords": [
-        "research",
-        "data",
-        "scientific",
-        "ai",
-        "paper",
-        "agents"
-      ],
-      "paper_count": 11,
-      "paper_ids": [
-        "https://arxiv.org/abs/2609.35706v1",
-        "https://nature.com/articles/s41586-026-11044-y",
-        "https://arxiv.org/pdf/2604.24658",
-        "https://arxiv.org/abs/2603.12226v1",
-        "https://aiscientist.tools",
-        "https://www.nber.org/papers/w34202",
-        "https://arxiv.org/abs/2509.08713v1",
-        "https://arxiv.org/abs/2501.18493v1",
-        "https://arxiv.org/abs/2404.16630v1",
-        "arxiv.org/abs/2610.34573",
-        "taylorfrancis.com/books/oa-edit/10.4324/9781003799139/algorithms-evidence-kerry-bruce-valentine-gandhi-steffen-bohni-nielsen"
-      ]
-    },
-    {
-      "id": 10,
+      "id": 11,
       "label": "information, causal, effect, closeness, options",
       "keywords": [
         "information",
@@ -445,7 +454,7 @@
         "effect",
         "closeness",
         "options",
-        "claims"
+        "counterfactual"
       ],
       "paper_count": 11,
       "paper_ids": [
@@ -463,7 +472,30 @@
       ]
     },
     {
-      "id": 11,
+      "id": 12,
+      "label": "lab, research, science, knowledge, workflow",
+      "keywords": [
+        "lab",
+        "research",
+        "science",
+        "knowledge",
+        "workflow",
+        "culture"
+      ],
+      "paper_count": 8,
+      "paper_ids": [
+        "https://osf.io/preprints/psyarxiv/ja2fv_v2",
+        "russpoldrack.substack.com/p/scientific-workflow-management",
+        "https://osf.io/preprints/socarxiv/974mr_v1",
+        "https://osf.io/preprints/psyarxiv/acpm3_v2",
+        "https://osf.io/preprints/osf/kje7r",
+        "https://osf.io/preprints/psyarxiv/sqbpv",
+        "https://arxiv.org/abs/2303.15536",
+        "https://osf.io/preprints/socarxiv/qr89d/"
+      ]
+    },
+    {
+      "id": 13,
       "label": "llms, students, writing, prompting, content",
       "keywords": [
         "llms",
@@ -491,25 +523,31 @@
       "title": "\"I Like That You Have to Poke Around\": Instructors on How Experiential Approaches to AI Literacy Spark Inquiry and Critical Thinking",
       "url": "https://arxiv.org/abs/2511.05430v1",
       "degree": 9,
-      "topic_label": "ai, education, learning, students, literacy"
+      "topic_label": "ai, learning, students, education, literacy"
     },
     {
       "title": "A Qualitative Analysis of Creative Agency and Offloading in an AI-assisted Educational Game Design Assignment",
       "url": "https://osf.io/preprints/socarxiv/82f6v_v2",
       "degree": 9,
-      "topic_label": "ai, education, learning, students, literacy"
+      "topic_label": "ai, learning, students, education, literacy"
     },
     {
       "title": "A Theoretical Framework of Student Agency in AI- Assisted Learning: A Grounded Theory Approach",
       "url": "https://arxiv.org/abs/2512.07143v1",
       "degree": 9,
-      "topic_label": "ai, education, learning, students, literacy"
+      "topic_label": "ai, learning, students, education, literacy"
+    },
+    {
+      "title": "A Trust Map for AI: Approaching Trustworthy AI as a Socio-Technical Research Practice",
+      "url": "https://arxiv.org/abs/2612.28843",
+      "degree": 9,
+      "topic_label": "ai, ethics, ai ethics, ethical, governance"
     },
     {
       "title": "AI Agents for Economic Research",
       "url": "https://www.nber.org/papers/w34202",
       "degree": 9,
-      "topic_label": "research, data, scientific, ai, paper"
+      "topic_label": "research, scientific, ai, data, tools"
     },
     {
       "title": "AI Meets the Classroom: When Do Large Language Models Harm Learning?",
@@ -518,16 +556,22 @@
       "topic_label": "llms, students, writing, prompting, content"
     },
     {
+      "title": "AI in Science: Early Insights",
+      "url": "https://ai.google/static/documents/AI-in-Science.pdf",
+      "degree": 9,
+      "topic_label": "research, scientific, ai, data, tools"
+    },
+    {
+      "title": "AI-Assisted Classification under Correlation Neglect\nand Trust",
+      "url": "arxiv.org/pdf/2611.05870",
+      "degree": 9,
+      "topic_label": "ai, trust, participants, reliance, human"
+    },
+    {
       "title": "AI-Generated Messages Can Be Used to Persuade Humans on Policy Issues",
       "url": "https://osf.io/preprints/osf/stakv_v6",
       "degree": 9,
-      "topic_label": "qualitative, models, participants, llms, language"
-    },
-    {
-      "title": "AI-University: An LLM-based platform for instructional alignment to scientific classrooms",
-      "url": "https://my-ai-university.com/",
-      "degree": 9,
-      "topic_label": "ai, education, learning, students, literacy"
+      "topic_label": "human, participants, models, dalle, agents"
     },
     {
       "title": "Adjust for Trust: Mitigating Trust-Induced Inappropriate Reliance on AI Assistance",
@@ -546,92 +590,80 @@
       "url": "https://arxiv.org/abs/2302.02187",
       "degree": 9,
       "topic_label": "ai, trust, participants, reliance, human"
-    },
-    {
-      "title": "Are Large Language Models Reliable AI Scientists? Assessing Reverse-Engineering of Black-Box Systems",
-      "url": "https://arxiv.org/abs/2505.17968",
-      "degree": 9,
-      "topic_label": "llms, models, language, language models, llm"
-    },
-    {
-      "title": "Artificial Intelligence in Teacher Professional Development: A Systematic Review",
-      "url": "https://osf.io/preprints/edarxiv/a2bhk_v1",
-      "degree": 9,
-      "topic_label": "ai, education, learning, students, literacy"
     }
   ],
   "bridge_papers": [
     {
       "title": "\"I'm Not Confident in Debiasing AI Systems Since I Know Too Little\": Teaching AI Creators About Gender Bias Through Hands-on Tutorials",
       "url": "https://arxiv.org/abs/2309.08121",
-      "betweenness": 0.074238,
-      "topic_label": "ai, education, learning, students, literacy"
-    },
-    {
-      "title": "Factoring the Matrix of Domination: A Critical Review and Reimagination of Intersectionality in AI Fairness",
-      "url": "https://arxiv.org/abs/2303.17555",
-      "betweenness": 0.070864,
-      "topic_label": "ai, ethics, ai ethics, ethical, work"
-    },
-    {
-      "title": "ChatGPT Strikes at the Heart of the Scientific World View",
-      "url": "https://www.cigionline.org/articles/chatgpt-strikes-at-the-heart-of-the-scientific-world-view/?utm_source=cigi_newsletter&utm_medium=email&utm_campaign=chatgpt-whats-at-stake",
-      "betweenness": 0.050226,
-      "topic_label": "science, research, social, theories, data"
-    },
-    {
-      "title": "“ChatGPT Says You’re Wrong!” How Generative AI Exposes the Fragility of Explanation-Centered Pedagogy",
-      "url": "journals.aom.org/doi/full/10.5465/amle.2025.0284",
-      "betweenness": 0.048957,
-      "topic_label": "ai, education, learning, students, literacy"
-    },
-    {
-      "title": "Some Simple Economics of AGI",
-      "url": "https://arxiv.org/abs/2602.20946",
-      "betweenness": 0.036916,
-      "topic_label": "ai, ethics, ai ethics, ethical, work"
-    },
-    {
-      "title": "Conversational AI and equity through assessing GPT-3’s communication with diverse social groups on contentious topics",
-      "url": "https://www.nature.com/articles/s41598-024-51969-w",
-      "betweenness": 0.03581,
-      "topic_label": "qualitative, models, participants, llms, language"
-    },
-    {
-      "title": "Context Engineering: Why Hayek's Knowledge Problem Survives AI",
-      "url": "https://cpwalker.substack.com/p/context-engineering-why-hayeks-knowledge",
-      "betweenness": 0.031216,
-      "topic_label": "ai, ethics, ai ethics, ethical, work"
-    },
-    {
-      "title": "Self-Resolving Prediction Markets for Unverifiable Outcomes",
-      "url": "https://dl.acm.org/doi/10.1145/3736252.3742593",
-      "betweenness": 0.030089,
-      "topic_label": "science, research, social, theories, data"
-    },
-    {
-      "title": "Moral Concern for AI",
-      "url": "https://osf.io/preprints/psyarxiv/38a6j_v3",
-      "betweenness": 0.028063,
-      "topic_label": "ai, trust, participants, reliance, human"
-    },
-    {
-      "title": "Effective context engineering for AI agents",
-      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-      "betweenness": 0.026757,
-      "topic_label": "llms, models, language, language models, llm"
-    },
-    {
-      "title": "VizTrust: A Visual Analytics Tool for Capturing User Trust Dynamics in Human-AI Communication",
-      "url": "https://arxiv.org/abs/2503.07279v1",
-      "betweenness": 0.026494,
-      "topic_label": "ai, trust, participants, reliance, human"
+      "betweenness": 0.067517,
+      "topic_label": "ai, learning, students, education, literacy"
     },
     {
       "title": "Pygmalion Displacement: When Humanising AI Dehumanises Women",
       "url": "https://osf.io/preprints/socarxiv/jqxb6/",
-      "betweenness": 0.02486,
-      "topic_label": "ai, ethics, ai ethics, ethical, work"
+      "betweenness": 0.04262,
+      "topic_label": "ai, workers, use, work, literacy"
+    },
+    {
+      "title": "Factoring the Matrix of Domination: A Critical Review and Reimagination of Intersectionality in AI Fairness",
+      "url": "https://arxiv.org/abs/2303.17555",
+      "betweenness": 0.041657,
+      "topic_label": "ai, ethics, ai ethics, ethical, governance"
+    },
+    {
+      "title": "When Openclaw Agents Learn from Each Other: Insights from Emergent AI Agent Communities for Human-AI Partnership in Education",
+      "url": "https://arxiv.org/abs/2603.16663v1",
+      "betweenness": 0.037175,
+      "topic_label": "ai, learning, students, education, literacy"
+    },
+    {
+      "title": "Agentic Interactions",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162",
+      "betweenness": 0.035308,
+      "topic_label": "ai, trust, participants, reliance, human"
+    },
+    {
+      "title": "Best Of Moltbook (and The Bots are Awakening)",
+      "url": "https://marginalrevolution.com/marginalrevolution/2026/01/the-bots-are-awakening.html",
+      "betweenness": 0.033159,
+      "topic_label": "human, participants, models, dalle, agents"
+    },
+    {
+      "title": "From Algorithms to Evidence\nUsing GenAI in Evaluation Practice",
+      "url": "taylorfrancis.com/books/oa-edit/10.4324/9781003799139/algorithms-evidence-kerry-bruce-valentine-gandhi-steffen-bohni-nielsen",
+      "betweenness": 0.033028,
+      "topic_label": "research, scientific, ai, data, tools"
+    },
+    {
+      "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+      "url": "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study.pdf",
+      "betweenness": 0.026738,
+      "topic_label": "ai, design, generative, usage, human"
+    },
+    {
+      "title": "VIRENA: Virtual Arena for Research, Education, and Democratic Innovation",
+      "url": "https://arxiv.org/abs/2602.12207v1",
+      "betweenness": 0.024779,
+      "topic_label": "human, participants, models, dalle, agents"
+    },
+    {
+      "title": "Assessment Twins: A Protocol for AI-Vulnerable Summative Assessment",
+      "url": "https://arxiv.org/abs/2510.02929v1",
+      "betweenness": 0.024629,
+      "topic_label": "ai, learning, students, education, literacy"
+    },
+    {
+      "title": "AI Will Not Want to Self-Improve",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4445706",
+      "betweenness": 0.024314,
+      "topic_label": "ai, ethics, ai ethics, ethical, governance"
+    },
+    {
+      "title": "The AI Ethicist: Fact or Fiction?",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4609825",
+      "betweenness": 0.024235,
+      "topic_label": "human, participants, models, dalle, agents"
     }
   ]
 }

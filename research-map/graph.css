@@ -3,6 +3,31 @@
   margin-bottom: 1rem;
 }
 
+.research-map-time input[type="range"] {
+  width: min(16rem, 50vw);
+}
+
+.research-map-time output {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-map-year-legend:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.research-map-year-ramp {
+  display: inline-block;
+  width: 9rem;
+  height: 0.85rem;
+  border: 1px solid var(--rw-border);
+}
+
 .research-map-controls {
   align-items: center;
   display: flex;
@@ -29,6 +54,8 @@
 }
 
 .research-map-canvas {
+  box-sizing: border-box;
+  overflow: hidden;
   border: 1px solid var(--rw-border);
   height: clamp(34rem, 60vh, 48rem);
   position: relative;
