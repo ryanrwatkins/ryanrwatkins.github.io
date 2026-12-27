@@ -8,6 +8,7 @@ This interactive map draws on research articles I have shared with doctoral stud
 
 <div id="research-map-summary" class="research-map-summary" aria-live="polite"></div>
 
+```{=html}
 <div class="research-map-controls" aria-label="Research map controls">
   <label for="research-map-search">Search</label>
   <input id="research-map-search" type="search" placeholder="Paper title or topic">
@@ -15,8 +16,24 @@ This interactive map draws on research articles I have shared with doctoral stud
   <select id="research-map-topic-filter">
     <option value="">All topics</option>
   </select>
+  <label for="research-map-color">Color by</label>
+  <select id="research-map-color">
+    <option value="topic">Topic cluster</option>
+    <option value="year">Year</option>
+  </select>
   <button id="research-map-reset" type="button">Reset view</button>
 </div>
+
+<div class="research-map-controls research-map-time">
+  <label for="research-map-year">Show through year</label>
+  <input id="research-map-year" type="range" step="1" aria-describedby="research-map-date-note">
+  <output id="research-map-year-label" for="research-map-year"></output>
+  <label><input id="research-map-undated" type="checkbox" checked> Include unknown years</label>
+</div>
+<p id="research-map-date-note" class="research-map-meta">Years use the earliest public date verified in the CSV’s linked sources: preprint posting or publication. Uncertain dates remain unknown; an earlier version may still exist elsewhere. This selected collection shows reading interests, not field-wide publication trends. Layout and clusters use the full mapped collection.</p>
+<div id="research-map-year-legend" class="research-map-year-legend" hidden></div>
+<p id="research-map-visible" class="research-map-meta" aria-live="polite"></p>
+```
 
 <div class="research-map-layout">
   <div id="research-map-canvas" class="research-map-canvas" aria-label="Interactive research map"></div>

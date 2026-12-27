@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import date
 import hashlib
 import json
 import logging
@@ -25,7 +26,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 
 LOGGER = logging.getLogger(__name__)
 REQUIRED_FIELDS = {"title", "abstract", "url"}
-OPTIONAL_FIELDS = {"id"}
+OPTIONAL_FIELDS = {"id", "date", "date_type", "date_source", "date_status", "date_review_reason"}
 DEFAULT_ENDPOINT = "http://127.0.0.1:11435"
 DEFAULT_MODEL = "qwen3-embedding:latest"
 
@@ -37,6 +38,11 @@ class Paper:
     title: str
     abstract: str
     url: str
+    date: str = ""
+    date_type: str = ""
+    date_source: str = ""
+    date_status: str = ""
+    date_review_reason: str = ""
 
     @property
     def semantic_text(self) -> str:
@@ -62,7 +68,10 @@ def read_papers(path: Path) -> list[Paper]:
         papers: list[Paper] = []
         seen_urls: set[str] = set()
         for row_number, row in enumerate(reader, start=2):
-            paper = Paper(*(row[field].strip() for field in ("title", "abstract", "url")))
+            paper = Paper(*((row.get(field) or "").strip() for field in (
+                "title", "abstract", "url", "date", "date_type", "date_source", "date_status", "date_review_reason"
+            )))
+            validate_paper_date(paper)
             if not all((paper.title, paper.abstract, paper.url)):
                 raise ValueError(f"{path}:{row_number} has an empty title, abstract, or url")
             if paper.url in seen_urls:
@@ -72,6 +81,26 @@ def read_papers(path: Path) -> list[Paper]:
     if not papers:
         raise ValueError(f"{path} contains no papers")
     return papers
+
+
+def validate_paper_date(paper: Paper) -> None:
+    """Keep uncertain dates blank and require provenance for dated records."""
+    import re
+
+    if paper.date_status not in ("", "verified", "review"):
+        raise ValueError(f"Invalid date status for {paper.url}")
+    if not paper.date:
+        if paper.date_status == "verified" or paper.date_type or paper.date_source:
+            raise ValueError(f"Date metadata without a date for {paper.url}")
+        return
+    if not re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", paper.date):
+        raise ValueError(f"Invalid date for {paper.url}")
+    parts = [int(part) for part in paper.date.split("-")]
+    if parts[0] < 1900:
+        raise ValueError(f"Unsupported date year for {paper.url}")
+    date(*(parts + [1] * (3 - len(parts))))
+    if paper.date_status != "verified" or not paper.date_source.startswith("https://") or paper.date_type not in ("preprint_posted", "published"):
+        raise ValueError(f"Date requires verified status, type, and source for {paper.url}")
 
 
 def available_models(endpoint: str) -> set[str]:
@@ -294,6 +323,11 @@ def build_graph(
                 "title": paper.title,
                 "abstract": paper.abstract,
                 "url": paper.url,
+                "date": paper.date,
+                "date_type": paper.date_type,
+                "date_source": paper.date_source,
+                "date_status": paper.date_status,
+                "date_review_reason": paper.date_review_reason,
                 "topic_id": topic_id,
                 "topic_label": labels[topic_id],
                 "topic_confidence": round(confidence.get(index, 0.0), 4),
@@ -365,9 +399,29 @@ def write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def refresh_dates(papers: list[Paper], graph_path: Path) -> int:
+    """Refresh metadata on existing nodes without touching scientific graph geometry."""
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    by_url = {paper.url: paper for paper in papers}
+    count = 0
+    for node in graph["nodes"]:
+        if node["type"] != "Paper":
+            continue
+        paper = by_url.get(node["url"])
+        if not paper or node["title"] != paper.title or node["abstract"] != paper.abstract:
+            raise ValueError("Metadata-only refresh requires unchanged paper text and URLs")
+        for field in ("date", "date_type", "date_source", "date_status", "date_review_reason"):
+            node[field] = getattr(paper, field)
+        count += 1
+    write_json(graph_path, graph)
+    LOGGER.info("Refreshed dates for %d existing map papers; %d CSV records await a semantic rebuild", count, len(papers) - count)
+    return count
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/research_interests.csv"))
+    parser.add_argument("--dates-only", action="store_true", help="Update dates on existing nodes, retaining graph topology/layout; new papers require a full rebuild")
     parser.add_argument("--graph-output", type=Path, default=Path("research-map/research_graph.json"))
     parser.add_argument("--summary-output", type=Path, default=Path("research-map/research_summary.json"))
     parser.add_argument("--cache", type=Path, default=Path(".cache/research-map/embeddings.npz"))
@@ -390,6 +444,9 @@ def main() -> int:
         return 2
     try:
         papers = read_papers(args.input)
+        if args.dates_only:
+            refresh_dates(papers, args.graph_output)
+            return 0
         require_model(args.ollama_base_url, args.model)
         embeddings = embed_papers(papers, args.ollama_base_url, args.model, args.cache, args.batch_size)
         topics, representations, confidence = discover_topics([paper.semantic_text for paper in papers], embeddings, args.min_topic_size, args.min_samples)

@@ -6697,6 +6697,28 @@ var Sigma$1 = /* @__PURE__ */ (function(_TypedEventEmitter) {
 })(TypedEventEmitter);
 var Sigma = Sigma$1;
 
+// src/research-map-time.js
+function paperYear(paper) {
+  if (paper.date_status === "verified" && paper.date_source?.startsWith("https://") && /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(paper.date || "")) {
+    const parts = paper.date.split("-").map(Number);
+    const year = parts[0], month = parts[1] ?? 1, day = parts[2] ?? 1;
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    if (year >= 1900 && parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day) {
+      return { year, source: paper.date_type === "preprint_posted" ? "First public preprint posting" : "Publication" };
+    }
+  }
+  return { year: null, source: "Year unknown" };
+}
+function yearColor(year, min, max) {
+  if (year === null) return "#8b9299";
+  const fraction = max === min ? 0.5 : Math.max(0, Math.min(1, (year - min) / (max - min)));
+  const start = [198, 219, 239], end = [8, 48, 107];
+  return `rgb(${start.map((value, i) => Math.round(value + fraction * (end[i] - value))).join(", ")})`;
+}
+function withinYear(year, cutoff, includeUnknown) {
+  return year === null ? includeUnknown : year <= cutoff;
+}
+
 // src/research-map-ui.js
 var graph = new import_graphology.default({ type: "undirected" });
 var canvas = document.querySelector("#research-map-canvas");
@@ -6705,14 +6727,25 @@ var summaryElement = document.querySelector("#research-map-summary");
 var searchInput = document.querySelector("#research-map-search");
 var topicFilter = document.querySelector("#research-map-topic-filter");
 var resetButton = document.querySelector("#research-map-reset");
+var colorMode = document.querySelector("#research-map-color");
+var yearSlider = document.querySelector("#research-map-year");
+var yearLabel = document.querySelector("#research-map-year-label");
+var includeUndated = document.querySelector("#research-map-undated");
+var yearLegend = document.querySelector("#research-map-year-legend");
+var visibleStatus = document.querySelector("#research-map-visible");
 var baseUrl = new URL("./", import.meta.url);
 var renderer;
 var graphData;
 var selectedNode = null;
+var minYear;
+var maxYear;
 function element(tag, properties = {}) {
   const node = document.createElement(tag);
   Object.assign(node, properties);
   return node;
+}
+function paperNodes() {
+  return graphData.nodes.filter((node) => node.type === "Paper");
 }
 function paperLink(paper) {
   const link = element("a", { href: paper.url, textContent: paper.title, target: "_blank", rel: "noopener" });
@@ -6723,9 +6756,17 @@ function showPaperDetails(paper) {
   details.append(element("h2", { textContent: paper.title }));
   details.append(element("p", { textContent: paper.abstract }));
   const metadata = element("p", { className: "research-map-meta" });
-  metadata.textContent = `Topic: ${paper.topic_label} | Map connections: ${paper.degree}`;
+  const date = paperYear(paper);
+  metadata.textContent = `Topic: ${paper.topic_label} | ${date.source}${date.year === null ? "" : `: ${paper.date}`} | Map connections: ${paper.degree}`;
   details.append(metadata, paperLink(paper));
-  const related = graph.neighbors(paper.id).map((id) => graphData.nodes.find((node) => node.id === id)).filter((node) => node && node.type === "Paper").sort((left, right) => right.degree - left.degree).slice(0, 6);
+  if (date.year !== null) {
+    const source = element("p");
+    source.append(element("a", { href: paper.date_source, textContent: "Verify date source", target: "_blank", rel: "noopener" }));
+    details.append(source);
+  } else if (paper.date_status === "review") {
+    details.append(element("p", { className: "research-map-meta", textContent: "Date needs review; excluded from the dated timeline." }));
+  }
+  const related = graph.neighbors(paper.id).map((id) => graphData.nodes.find((node) => node.id === id)).filter((node) => node && node.type === "Paper" && !graph.getNodeAttribute(node.id, "hidden")).sort((left, right) => right.degree - left.degree).slice(0, 6);
   if (related.length) {
     details.append(element("h3", { textContent: "Related papers" }));
     const list = element("ul");
@@ -6740,9 +6781,10 @@ function showPaperDetails(paper) {
 function showTopicDetails(topic) {
   details.replaceChildren();
   details.append(element("h2", { textContent: topic.label }));
-  details.append(element("p", { textContent: `${topic.paper_count} papers | Keywords: ${topic.keywords.join(", ")}` }));
+  const visibleIds = topic.paper_ids.filter((id) => !graph.getNodeAttribute(id, "hidden"));
+  details.append(element("p", { textContent: `${visibleIds.length} of ${topic.paper_count} papers shown | Keywords: ${topic.keywords.join(", ")}` }));
   const list = element("ul");
-  topic.paper_ids.slice(0, 15).forEach((id) => {
+  visibleIds.slice(0, 15).forEach((id) => {
     const paper = graphData.nodes.find((node) => node.id === id);
     if (paper) {
       const item = element("li");
@@ -6771,19 +6813,62 @@ function selectNode(nodeId) {
 function applyFilters() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const topic = topicFilter.value;
+  let visible = 0;
+  let unknown = 0;
+  const cutoff = Number(yearSlider.value);
+  yearLabel.textContent = maxYear === void 0 ? "No dated papers" : String(cutoff);
+  yearSlider.setAttribute("aria-valuetext", `Through ${yearLabel.textContent}`);
   graph.forEachNode((id, attributes) => {
-    if (attributes.kind === "Topic") {
-      graph.setNodeAttribute(id, "hidden", Boolean(topic) && String(attributes.topic_id) !== topic);
-      return;
-    }
+    if (attributes.kind === "Topic") return;
     const matchesQuery = !query || `${attributes.title} ${attributes.topic_label}`.toLocaleLowerCase().includes(query);
     const matchesTopic = !topic || String(attributes.topic_id) === topic;
-    graph.setNodeAttribute(id, "hidden", !(matchesQuery && matchesTopic));
+    const year = paperYear(attributes).year;
+    const shown = matchesQuery && matchesTopic && withinYear(year, cutoff, includeUndated.checked);
+    graph.setNodeAttribute(id, "hidden", !shown);
+    graph.setNodeAttribute(id, "color", colorMode.value === "year" ? yearColor(year, minYear, maxYear) : attributes.topicColor);
+    if (shown) {
+      visible += 1;
+      if (year === null) unknown += 1;
+    }
+  });
+  graph.forEachNode((id, attributes) => {
+    if (attributes.kind !== "Topic") return;
+    graph.setNodeAttribute(id, "hidden", !graph.neighbors(id).some((neighbor) => !graph.getNodeAttribute(neighbor, "hidden")));
+    graph.setNodeAttribute(id, "color", colorMode.value === "year" ? "#454545" : attributes.topicColor);
   });
   graph.forEachEdge((edge, attributes, source, target) => {
     graph.setEdgeAttribute(edge, "hidden", graph.getNodeAttribute(source, "hidden") || graph.getNodeAttribute(target, "hidden"));
   });
+  visibleStatus.textContent = `${visible} of ${paperNodes().length} papers shown (${unknown} with unknown years).`;
+  yearLegend.hidden = colorMode.value !== "year";
+  if (selectedNode) {
+    if (graph.getNodeAttribute(selectedNode, "hidden")) {
+      selectedNode = null;
+      details.textContent = "Select a paper or topic to inspect it.";
+    } else {
+      const node = graphData.nodes.find((item) => item.id === selectedNode);
+      if (node.type === "Paper") showPaperDetails(node);
+      else showTopicDetails(node);
+    }
+  }
   renderer.refresh();
+}
+function initializeTimeControls() {
+  const years = paperNodes().map((node) => paperYear(node).year).filter((year) => year !== null);
+  minYear = years.length ? Math.min(...years) : void 0;
+  maxYear = years.length ? Math.max(...years) : void 0;
+  yearSlider.min = String(minYear ?? 0);
+  yearSlider.max = String(maxYear ?? 0);
+  yearSlider.value = String(maxYear ?? 0);
+  yearSlider.disabled = !years.length || minYear === maxYear;
+  yearLegend.replaceChildren();
+  if (years.length) {
+    yearLegend.append(element("span", { textContent: String(minYear) }));
+    const ramp = element("span", { className: "research-map-year-ramp" });
+    ramp.style.background = `linear-gradient(to right, ${yearColor(minYear, minYear, maxYear)}, ${yearColor(maxYear, minYear, maxYear)})`;
+    yearLegend.append(ramp, element("span", { textContent: String(maxYear) }));
+  }
+  yearLegend.append(element("span", { textContent: "Gray: year unknown \xB7 Dark gray: topic hubs" }));
 }
 function populateTopics(summary) {
   [...summary.topics].sort((left, right) => right.paper_count - left.paper_count).forEach((topic) => topicFilter.append(element("option", { value: String(topic.id), textContent: `${topic.label} (${topic.paper_count})` })));
@@ -6800,18 +6885,26 @@ async function initialize() {
     if (!graphResponse.ok || !summaryResponse.ok) throw new Error("The research-map data files could not be loaded.");
     graphData = await graphResponse.json();
     const summary = await summaryResponse.json();
-    graphData.nodes.forEach((node) => graph.addNode(node.id, { ...node, kind: node.type, type: "circle" }));
+    graphData.nodes.forEach((node) => graph.addNode(node.id, { ...node, topicColor: node.color, kind: node.type, type: "circle" }));
     graphData.edges.forEach((edge) => graph.addEdgeWithKey(edge.id, edge.source, edge.target, edge));
     renderer = new Sigma(graph, canvas, { renderEdgeLabels: false, labelDensity: 0.06, labelGridCellSize: 100, defaultEdgeColor: "#d7e0e5" });
     renderer.on("clickNode", ({ node }) => selectNode(node));
     renderer.on("enterNode", ({ node }) => canvas.setAttribute("aria-label", graph.getNodeAttribute(node, "label")));
     populateTopics(summary);
     renderSummary(summary);
+    initializeTimeControls();
+    applyFilters();
     searchInput.addEventListener("input", applyFilters);
     topicFilter.addEventListener("change", applyFilters);
+    colorMode.addEventListener("change", applyFilters);
+    yearSlider.addEventListener("input", applyFilters);
+    includeUndated.addEventListener("change", applyFilters);
     resetButton.addEventListener("click", () => {
       searchInput.value = "";
       topicFilter.value = "";
+      colorMode.value = "topic";
+      yearSlider.value = String(maxYear ?? 0);
+      includeUndated.checked = true;
       selectedNode = null;
       details.textContent = "Select a paper or topic to inspect it.";
       applyFilters();
